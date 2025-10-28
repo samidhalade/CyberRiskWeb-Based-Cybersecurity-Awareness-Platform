@@ -1,188 +1,174 @@
-# 🛡️ CyberRisk - Complete Demo Version
+🛡️ CyberRisk – Demo Version (Full AI + Web Integration)
 
-**The Credit Score for Cybersecurity** - A fully functional demo that works with **ZERO dependencies**!
+An advanced AI-powered cybersecurity risk analysis platform built with Node.js, H2 Database, and Python, featuring real-time threat detection, data visualization, and intelligent risk scoring.
 
-## 🎯 What This Is
+🎯 What's Special in This Version
 
-This is a **complete, working cybersecurity assessment platform** that demonstrates all the features of a real SaaS application. It's perfect for college project demonstrations because it:
+✅ AI Integration: Python ML model for predicting threat severity
+✅ Backend: Node.js + Express with H2 in-memory database
+✅ Frontend: HTML, CSS, JavaScript, and Bootstrap — fully responsive
+✅ Visualization: Dynamic dashboard with live risk analytics
+✅ Cross-Tech Stack: Connects AI, backend APIs, and frontend in one system
 
-- ✅ **Works immediately** - no setup required
-- ✅ **Looks professional** - real SaaS-quality design
-- ✅ **Has all features** - authentication, scanning, scoring, reporting
-- ✅ **Runs anywhere** - just open in a browser
-- ✅ **Easy to explain** - simple architecture
+🚀 Quick Start (All Components)
+Step 1: Clone the Repository
+git clone <your-repo-path>
+cd CyberRisk
 
-## 🚀 How to Run (Super Easy!)
+Step 2: Start the Backend
+cd backend
+npm install
+npm start
 
-### **Option 1: One Command**
-```bash
-./run-demo.sh
-```
+Backend runs on localhost:8080
 
-### **Option 2: Direct Browser**
-Just open `demo-frontend.html` in your web browser!
+Step 3: Run the AI Model
+cd ai-model
+python ai_model.py
 
-### **Option 3: Manual Server**
-```bash
-# If you have Python
+AI model runs on localhost:5000
+
+Step 4: Launch the Frontend
+cd frontend
 python3 -m http.server 3000
 
-# Then open http://localhost:3000/demo-frontend.html
-```
+Frontend runs on localhost:3000
 
-## 🎮 What You Can Do
+🌐 Access Points
 
-### **1. Explore the Landing Page**
-- Beautiful hero section with animations
-- "Why It Matters" with real statistics
-- "How It Works" 3-step process
-- Interactive Company A demo scenario
-- Professional cybersecurity design
+Frontend: localhost:3000
+Backend API: localhost:8080/api
+AI Service: localhost:5000/predict
+Database: H2 in-memory database (auto starts with backend)
 
-### **2. Try the Authentication**
-- Click "Get Started" to login
-- Use demo credentials: `admin/admin123` or `user/user123`
-- Or create a new account
-- See the dashboard after login
+🔐 Demo Credentials
 
-### **3. Perform Security Scans**
-- Click "New Security Scan" in dashboard
-- Enter organization name and domain
-- Watch the 2-second scan simulation
-- See realistic risk scores (30-70 range)
-- View detailed results and recommendations
+Admin User
+Username: admin
+Password: admin123
 
-### **4. Explore the Dashboard**
-- Current risk score visualization
-- Scan history and statistics
-- Interactive charts and graphs
-- Professional reporting interface
+Regular User
+Username: user
+Password: user123
 
-## 🔐 Demo Credentials
+🎮 How to Use
 
-**Admin User:**
-- Username: `admin`
-- Password: `admin123`
+Open the frontend in your browser.
 
-**Regular User:**
-- Username: `user`
-- Password: `user123`
+Log in using the demo credentials.
 
-## 🎯 Perfect for College Projects
+Navigate to the dashboard to view real-time analytics.
 
-### **Why This is Ideal:**
-- ✅ **No complex setup** - works on any computer
-- ✅ **Complete functionality** - all features work
-- ✅ **Professional appearance** - looks like real software
-- ✅ **Easy to demonstrate** - clear user flow
-- ✅ **Easy to explain** - simple architecture
-- ✅ **Portable** - runs anywhere
+Start a new scan to analyze a domain or organization.
 
-### **What You Can Demonstrate:**
-1. **Landing Page** - Professional SaaS design
-2. **Authentication** - Login/register system
-3. **Dashboard** - User interface and data visualization
-4. **Scanning** - Real-time simulation with progress
-5. **Results** - Risk scoring and recommendations
-6. **History** - Data persistence and trends
-7. **Responsive Design** - Works on all devices
+Review results, risk score, and recommended actions.
 
-## 🏗️ Technical Features
+🏗️ Project Structure
+CyberRisk/
+├── frontend/ # UI built with HTML, CSS, JS
+│ ├── index.html
+│ ├── dashboard.html
+│ ├── styles.css
+│ └── script.js
+├── backend/ # Node.js backend
+│ ├── server.js
+│ ├── routes/
+│ └── models/
+├── ai-model/ # Python AI model for risk prediction
+│ ├── ai_model.py
+│ ├── model.pkl
+│ └── requirements.txt
+└── README-DEMO-SIMPLE.md
 
-### **Frontend Technologies:**
-- Pure HTML5, CSS3, JavaScript (no frameworks)
-- Responsive design with CSS Grid and Flexbox
-- Smooth animations and transitions
-- Professional cybersecurity theme
-- Interactive data visualization
+🎨 Features Included
+Frontend
 
-### **Simulated Backend Features:**
-- JWT-style authentication simulation
-- User management system
-- Vulnerability scanning simulation
-- Risk scoring algorithm (0-100)
-- Recommendation generation
-- Scan history tracking
-- Real-time data updates
+Responsive dashboard design
 
-## 🎨 Design Features
+Real-time threat visualization
 
-### **Visual Elements:**
-- Cyberpunk-inspired color scheme
-- Gradient text effects
-- Animated risk score circles
-- Interactive recommendation tabs
-- Professional typography (Inter font)
-- Font Awesome icons
-- Glass morphism effects
+Threat history and details page
 
-### **User Experience:**
-- Smooth page transitions
-- Loading animations
-- Interactive hover effects
-- Responsive mobile design
-- Intuitive navigation
-- Clear call-to-action buttons
+Clean Bootstrap-based layout
 
-## 📊 Demo Data
+Backend
 
-The application generates realistic demo data including:
+RESTful APIs for scans and users
 
-### **Vulnerabilities:**
-- Weak password policies
-- Missing multi-factor authentication
-- Outdated software components
-- Unencrypted data transmission
-- Insufficient access controls
+JWT authentication system
 
-### **Recommendations:**
-- MFA implementation
-- Patch management
-- Security training
-- Network segmentation
-- Cost and timeline estimates
+H2 in-memory database for data storage
 
-### **Risk Scores:**
-- Random scores between 30-70
-- Risk level classification
-- Color-coded visualization
-- Historical trend tracking
+Connection to Python AI service
 
-## 🎓 College Project Benefits
+AI Layer
 
-### **Easy to Present:**
-1. **Open the demo** - works immediately
-2. **Show the landing page** - professional design
-3. **Demonstrate login** - authentication system
-4. **Perform a scan** - real-time simulation
-5. **Show results** - risk scoring and recommendations
-6. **Explore dashboard** - data visualization
-7. **Explain architecture** - simple and clear
+Machine learning model for threat prediction
 
-### **Technical Discussion Points:**
-- Frontend development (HTML/CSS/JS)
-- User interface design principles
-- Data visualization techniques
-- Authentication patterns
-- API simulation
-- Responsive design
-- Performance optimization
+Risk scoring algorithm (0–100)
 
-## 🚀 Ready to Demo!
+JSON-based data exchange with backend
 
-**Just run `./run-demo.sh` and you're ready to present!**
+🎯 Demo Workflow
 
-The application is **100% functional** and perfect for:
-- ✅ College project presentations
-- ✅ Live demonstrations
-- ✅ Viva voce explanations
-- ✅ Feature walkthroughs
-- ✅ Technical architecture discussions
+Start the backend server.
+
+Run the Python AI model.
+
+Launch the frontend.
+
+Log in using credentials.
+
+Run a new scan and view results.
+
+🔍 Troubleshooting
+
+Backend not starting – Check Node.js version and ensure port 8080 is free.
+AI model error – Install dependencies using pip install -r requirements.txt.
+H2 database issues – The database starts automatically with the backend.
+Port conflicts – Change ports in the scripts if already in use.
+
+📊 What You’ll See
+Landing Page
+
+Project overview, intro, and start button
+
+Dashboard
+
+Risk trends, total scans, and severity analytics
+
+Results Page
+
+Risk scores (0–100)
+
+Vulnerability classification
+
+Recommendations for mitigation
+
+🎓 Perfect For
+
+College and hackathon demos
+
+AI + Full Stack portfolio showcase
+
+Resume and GitHub portfolio projects
+
+Cybersecurity and data analytics learning
+
+🚀 Ready to Demo
+
+CyberRisk is fully functional and ready for:
+
+Live presentations
+
+College project evaluations
+
+Technical demos
+
+Cybersecurity learning sessions
 
 ---
 
-**Built with ❤️ for easy demonstration and learning**
+Built with ❤️ for easy demonstration and learning
 
-*"Safer Tomorrow. Smarter Defense. Fewer Hacks."*
-
-
+"Safer Tomorrow. Smarter Defense. Fewer Hacks."

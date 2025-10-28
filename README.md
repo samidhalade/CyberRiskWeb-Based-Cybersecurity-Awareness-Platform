@@ -1,335 +1,290 @@
-# 🛡️ CyberRisk - The Credit Score for Cybersecurity
+🛡️ CyberRisk – The Credit Score for Cybersecurity
 
-A comprehensive full-stack cybersecurity assessment platform that generates risk scores for organizations, similar to credit scores for security. Built with React frontend and Spring Boot backend.
+A comprehensive full-stack cybersecurity assessment platform that generates risk scores for organizations — like a credit score, but for security.
+Built with a React frontend and a Spring Boot backend (H2 database), CyberRisk helps organizations assess, score, and strengthen their cybersecurity posture.
 
-## 🎯 Project Overview
+🎯 Project Overview
 
-CyberRisk is a modern SaaS application that helps organizations:
-- **Assess** their cybersecurity posture with automated vulnerability scanning
-- **Score** their risk level (0-100) using advanced algorithms
-- **Recommend** actionable security improvements
-- **Track** progress over time with detailed analytics
+CyberRisk is a modern SaaS-style application that helps organizations:
 
-## 🏗️ Architecture
+Assess their cybersecurity readiness via automated scanning simulations
 
-```
+Score their security posture (0–100) using a weighted algorithm
+
+Recommend practical fixes to reduce risk
+
+Track improvement trends through interactive dashboards
+
+🏗️ Architecture
 CyberRisk/
-├── cyberrisk-frontend/          # React + TailwindCSS Frontend
-│   ├── src/
-│   │   ├── components/         # Reusable UI components
-│   │   ├── services/          # API integration services
-│   │   └── App.jsx            # Main application
-│   └── package.json
-├── cyberrisk-backend/           # Spring Boot Backend
-│   ├── src/main/java/
-│   │   ├── controller/        # REST API controllers
-│   │   ├── service/          # Business logic
-│   │   ├── repository/       # Data access layer
-│   │   ├── model/           # Data models
-│   │   ├── security/        # JWT authentication
-│   │   └── dto/            # Data transfer objects
-│   └── pom.xml
+├── cyberrisk-frontend/ # React + TailwindCSS Frontend
+│ ├── src/
+│ │ ├── components/ # Reusable UI components
+│ │ ├── services/ # API integration and data handling
+│ │ └── App.jsx # Main React entry point
+│ └── package.json
+├── cyberrisk-backend/ # Spring Boot Backend (H2 Database)
+│ ├── src/main/java/
+│ │ ├── controller/ # REST API endpoints
+│ │ ├── service/ # Core business logic
+│ │ ├── repository/ # Data layer using JPA
+│ │ ├── model/ # Entity classes
+│ │ ├── security/ # JWT authentication
+│ │ └── dto/ # Data transfer objects
+│ └── pom.xml
 └── README.md
-```
 
-## 🚀 Quick Start
+🚀 Quick Start
+Prerequisites
 
-### Prerequisites
+Java 17+
 
-- **Java 17+** (for Spring Boot backend)
-- **Node.js 16+** (for React frontend)
-- **MongoDB** (for data storage)
-- **Maven** (for backend dependencies)
+Node.js 16+
 
-### 1. Clone the Repository
+Maven
 
-```bash
-git clone <repository-url>
-cd CyberRisk
-```
+1. Clone the Repository
+   git clone <repository-url>
+   cd CyberRisk
 
-### 2. Backend Setup
+2. Backend Setup
+   cd cyberrisk-backend
+   mvn clean install
+   mvn spring-boot:run
 
-```bash
-cd cyberrisk-backend
+Backend runs on localhost:8080/api
 
-# Install dependencies
-mvn clean install
+3. Frontend Setup
+   cd cyberrisk-frontend
+   npm install
+   echo "REACT_APP_BACKEND_URL=http://localhost:8080/api" > .env
+   npm start
 
-# Start MongoDB (make sure it's running on localhost:27017)
-# On macOS with Homebrew:
-brew services start mongodb-community
+Frontend runs on localhost:3000
 
-# Run the backend
-mvn spring-boot:run
-```
+🌐 Access Points
 
-The backend will start on `http://localhost:8080/api`
+Main Application: localhost:3000
+Backend API: localhost:8080/api
+H2 Database Console: localhost:8080/api/h2-console
 
-### 3. Frontend Setup
+JDBC URL: jdbc:h2:mem:cyberrisk
 
-```bash
-cd cyberrisk-frontend
+Username: sa
 
-# Install dependencies
-npm install
+Password: password
 
-# Create environment file
-echo "REACT_APP_BACKEND_URL=http://localhost:8080/api" > .env
+🔐 Authentication
 
-# Start the frontend
-npm start
-```
+Admin User:
 
-The frontend will start on `http://localhost:3000`
+Username: admin
 
-## 🔐 Authentication
+Password: admin123
 
-### Demo Credentials
+Regular User:
 
-**Admin User:**
-- Username: `admin`
-- Password: `admin123`
+Username: user
 
-**Regular User:**
-- Username: `user`
-- Password: `user123`
+Password: user123
 
-### Registration
+Users can register through the frontend with validations for:
 
-New users can register through the frontend. The system supports:
-- Username and email validation
-- Password strength requirements
-- Organization association
-- Role-based access control
+Unique username and email
 
-## 🎯 Core Features
+Password strength
 
-### 1. Vulnerability Scanning
-- **Simulated scanning** for demo purposes
-- **Real-time progress** tracking
-- **Comprehensive reports** with detailed findings
-- **Risk scoring** based on vulnerability severity
+Role-based access (USER / ADMIN)
 
-### 2. Risk Analysis
-- **0-100 risk score** calculation
-- **Risk level classification** (Low, Medium, High, Critical)
-- **Trend analysis** over time
-- **Comparative benchmarking**
+💡 Core Features
+🔍 Vulnerability Scanning
 
-### 3. Recommendations
-- **Prioritized action items** based on risk level
-- **Implementation guidance** with step-by-step instructions
-- **Cost and time estimates** for each recommendation
-- **Expected impact** assessment
+Simulated scanning logic for demo
 
-### 4. Reporting & Analytics
-- **Historical scan data** visualization
-- **Risk trend analysis**
-- **Comprehensive reports** for stakeholders
-- **Export capabilities**
+Instant results generation
 
-### 5. Admin Dashboard
-- **System statistics** overview
-- **User management** capabilities
-- **Scan analytics** across all users
-- **System health monitoring**
+Visualized progress
 
-## 🔧 API Endpoints
+📊 Risk Analysis
 
-### Authentication
-- `POST /api/auth/login` - User login
-- `POST /api/auth/register` - User registration
-- `GET /api/auth/health` - Health check
+Weighted scoring algorithm (0–100)
 
-### Scanning
-- `POST /api/scan/perform` - Perform vulnerability scan
-- `GET /api/scan/{scanId}` - Get scan result
-- `GET /api/scan/history` - Get user's scan history
+Categorized risk levels (Low / Medium / High / Critical)
 
-### Analysis
-- `GET /api/analyze/risk-analysis` - Get risk analysis
-- `GET /api/analyze/score-summary` - Get score summary
+Trend visualization
 
-### Reports
-- `GET /api/report/{userId}` - Get user reports
-- `GET /api/report/my-reports` - Get current user's reports
-- `GET /api/report/comprehensive` - Generate comprehensive report
+🧠 Recommendations
 
-### Admin
-- `GET /api/admin/stats` - Get system statistics
-- `GET /api/admin/users` - Get all users
-- `GET /api/admin/health` - System health check
+Auto-generated prioritized actions
 
-## 🎨 Frontend Components
+Estimated effort and cost
 
-### Core Components
-- **Hero** - Landing page hero section
-- **Dashboard** - User dashboard with scan history
-- **LoginForm/RegisterForm** - Authentication forms
-- **RiskScore** - Animated risk score visualization
-- **Card** - Reusable card component with glass effect
+Security impact rating
 
-### Services
-- **authService** - Authentication management
-- **scanService** - Scan operations and data processing
-- **api** - Axios configuration and API calls
+📈 Reporting & Analytics
 
-## 🗄️ Database Schema
+Risk history tracking
 
-### Users Collection
-```javascript
-{
-  id: String,
-  username: String (unique),
-  email: String (unique),
-  password: String (hashed),
-  firstName: String,
-  lastName: String,
-  organization: String,
-  role: Enum [USER, ADMIN],
-  enabled: Boolean,
-  createdAt: DateTime,
-  lastLogin: DateTime
-}
-```
+Scan comparison charts
 
-### Scan Results Collection
-```javascript
-{
-  id: String,
-  userId: ObjectId,
-  organizationName: String,
-  targetDomain: String,
-  targetIp: String,
-  scanDate: DateTime,
-  status: Enum [PENDING, IN_PROGRESS, COMPLETED, FAILED],
-  riskScore: Number (0-100),
-  riskLevel: Enum [LOW, MEDIUM, HIGH, CRITICAL],
-  vulnerabilities: Array,
-  recommendations: Array,
-  scanSummary: String
-}
-```
+Admin-level system insights
 
-## 🔒 Security Features
+🧰 Admin Dashboard
 
-- **JWT Authentication** with secure token management
-- **Password hashing** using BCrypt
-- **Role-based access control** (USER/ADMIN)
-- **CORS configuration** for cross-origin requests
-- **Input validation** on all endpoints
-- **SQL injection protection** through MongoDB
-- **XSS protection** through React's built-in sanitization
+User management
 
-## 🧪 Testing the Application
+Scan monitoring
 
-### 1. User Registration & Login
-1. Navigate to `http://localhost:3000`
-2. Click "Get Started" to access login form
-3. Use demo credentials or register a new account
-4. Verify successful authentication
+Analytics overview
 
-### 2. Perform Security Scan
-1. Login to the dashboard
-2. Click "New Security Scan"
-3. Enter organization name and target domain
-4. Wait for scan completion (simulated 2-3 seconds)
-5. Review the generated risk score and recommendations
+🔧 API Endpoints
+Authentication
 
-### 3. View Analytics
-1. Perform multiple scans with different organizations
-2. View risk trend analysis in the dashboard
-3. Check scan history and statistics
-4. Generate comprehensive reports
+POST /api/auth/login
 
-### 4. Admin Functions
-1. Login with admin credentials
-2. Access admin dashboard (if implemented)
-3. View system statistics and user management
+POST /api/auth/register
 
-## 🚀 Deployment
+GET /api/auth/health
 
-### Backend Deployment
-```bash
-# Build JAR file
+Scanning
+
+POST /api/scan/perform
+
+GET /api/scan/history
+
+GET /api/scan/{id}
+
+Reporting
+
+GET /api/report/my-reports
+
+GET /api/report/comprehensive
+
+Admin
+
+GET /api/admin/stats
+
+GET /api/admin/users
+
+🗄️ Database Schema (H2 In-Memory)
+Users Table
+Column Type Description
+id Long Primary Key
+username String Unique username
+email String Unique email
+password String Encrypted (BCrypt)
+role Enum USER / ADMIN
+created_at Timestamp User registration time
+Scan Results Table
+Column Type Description
+id Long Primary Key
+user_id Long Linked user
+organization String Organization name
+domain String Target domain
+risk_score Integer 0–100 score
+risk_level String Low/Medium/High/Critical
+recommendations Text List of improvement actions
+🔒 Security Features
+
+JWT Authentication
+
+Password hashing (BCrypt)
+
+Role-based access control
+
+Input validation
+
+Spring Security filters
+
+CORS configuration for React
+
+🧪 Testing
+
+Start backend → mvn spring-boot:run
+
+Start frontend → npm start
+
+Log in using demo credentials
+
+Run a new scan and view results
+
+Check risk dashboard and scan history
+
+🚀 Deployment
+Backend (Spring Boot)
 mvn clean package
+java -jar target/cyberrisk-backend-1.0.0.jar
 
-# Run with production profile
-java -jar target/cyberrisk-backend-1.0.0.jar --spring.profiles.active=prod
-```
-
-### Frontend Deployment
-```bash
-# Build for production
+Frontend (React)
 npm run build
 
-# Serve with nginx or deploy to static hosting
-# Update REACT_APP_BACKEND_URL to production API URL
-```
+Serve the /build directory with any static hosting tool.
 
-## 🛠️ Development
+🧰 Tech Stack
 
-### Backend Development
-- **Framework**: Spring Boot 3.2.0
-- **Database**: MongoDB
-- **Security**: Spring Security + JWT
-- **Build Tool**: Maven
-- **Java Version**: 17+
+Frontend: React, TailwindCSS, Axios
+Backend: Spring Boot 3.2, Java 17
+Database: H2 In-Memory
+Authentication: Spring Security + JWT
+Build Tools: Maven, npm
+Version Control: Git & GitHub
 
-### Frontend Development
-- **Framework**: React 18
-- **Styling**: TailwindCSS
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **HTTP Client**: Axios
+🔮 Future Enhancements
 
-## 📊 Performance Considerations
+Real vulnerability scanning module
 
-- **Database indexing** on frequently queried fields
-- **JWT token expiration** (24 hours)
-- **API response caching** for static data
-- **Frontend code splitting** for faster loading
-- **Image optimization** and lazy loading
+Machine learning-based risk prediction
 
-## 🔮 Future Enhancements
+Multi-user organization setup
 
-- **Real vulnerability scanning** integration
-- **Advanced threat intelligence** feeds
-- **Machine learning** for risk prediction
-- **Multi-tenant architecture** support
-- **API rate limiting** and monitoring
-- **Automated report generation** and email delivery
-- **Integration with security tools** (Nessus, OpenVAS, etc.)
+Automated PDF report generation
 
-## 👥 Team
+Cloud deployment (AWS / Azure)
 
-- **Abhinav Soni** - Backend Developer
-- **Prajukta Das** - AI/ML Engineer
-- **Animesh Rai** - Full-Stack Developer
-- **Samidha Lade** - Security Analyst
+👩‍💻 Developer
 
-## 📄 License
+Name: Samidha Lade
+Role: Full Stack Developer
+Institution: SRM Institute of Science and Technology, Kattankulathur
 
-This project is licensed under the MIT License.
+Responsibilities:
 
-## 🤝 Contributing
+Designed and developed full-stack architecture (React + Spring Boot)
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+Built REST APIs, JWT authentication, and H2 schema
 
-## 📞 Support
+Developed responsive React UI with TailwindCSS
 
-For support and questions:
-- Create an issue in the repository
-- Contact the development team
-- Check the documentation for common solutions
+Implemented backend services, scoring logic, and analytics dashboard
+
+Managed integration, testing, and documentation
+
+📄 License
+
+Licensed under the MIT License.
+
+🤝 Contributing
+
+Fork the repository
+
+Create a feature branch
+
+Commit and push changes
+
+Submit a Pull Request
+
+📞 Support
+
+For any issues or improvements:
+
+Open an issue in the repository
+
+Contact the developer team
+email: samidhalade@gmail.com
+LinkedIn: https://www.linkedin.com/in/samidhalade/
 
 ---
 
 **Built with ❤️ for cybersecurity professionals**
 
-*"Safer Tomorrow. Smarter Defense. Fewer Hacks."*
+_"Safer Tomorrow. Smarter Defense. Fewer Hacks."_
