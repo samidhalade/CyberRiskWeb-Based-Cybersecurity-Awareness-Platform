@@ -1,7 +1,7 @@
 🛡️ CyberRisk – The Credit Score for Cybersecurity
 
 A comprehensive full-stack cybersecurity assessment platform that generates risk scores for organizations — like a credit score, but for security.
-Built with a React frontend and a Spring Boot backend (H2 database), CyberRisk helps organizations assess, score, and strengthen their cybersecurity posture.
+Built with a React frontend and MongoDB database, CyberRisk helps organizations assess, score, and strengthen their cybersecurity posture.
 
 🎯 Project Overview
 
